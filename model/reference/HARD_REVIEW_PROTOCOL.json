@@ -1,0 +1,30 @@
+{
+  "scope": "Fixed 4 kWh, five-EV reference-site policy comparison",
+  "training_seed": 712127,
+  "new_validation_seed": 420261217,
+  "validation_worlds_per_context": 50000,
+  "training_worlds_per_context": 2048,
+  "contexts": [
+    "residential",
+    "workplace",
+    "commercial",
+    "mixed"
+  ],
+  "fixed_controller_hardware": {
+    "B_kwh": 4,
+    "N": 5,
+    "architecture": "Hybrid"
+  },
+  "family_selection": "minimize requests among training candidates with risk <=0.0425; otherwise safest; ties episode cost then ID",
+  "selection_samples": "Training only; fresh simulation bank used solely after representatives frozen",
+  "comparison_confidence": "Separate 95% simultaneous family event for 24 policy risks and 24 request means; no transfer of original design certificate",
+  "common_refusal_control": {
+    "marginal_p": 0.5,
+    "shock_probability": 0.2,
+    "nonshock_p": 0.625,
+    "theoretical_pair_correlation": 0.25
+  },
+  "stress_designs": "Original smallest qualified tested N=5 Hybrid per context; never resized",
+  "restoration_model": "Unchanged empirical onset-duration law; synthetic access unchanged except declared stress",
+  "cost_scope": "Restoration horizon"
+}

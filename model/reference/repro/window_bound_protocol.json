@@ -1,0 +1,15 @@
+{
+  "question": "Does respecting EV departure windows and finite stationary storage strengthen policy-independent capacity exclusion for parked-only EV backup during long outages?",
+  "qualification_seed": 420261219,
+  "worlds_per_context": 5000,
+  "tail_probability": 0.1,
+  "tail_marker_seed": 420261220,
+  "architecture": "Local",
+  "n_ev": 5,
+  "contexts": ["residential", "workplace", "commercial", "mixed"],
+  "capacity_grid_kwh": [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 7, 8, 10, 12, 16, 20, 24, 32, 40, 48, 56, 64],
+  "confidence": "Replace the 96 original q_bar=0.1,N=5,Local necessary-bound tests in the existing tail family; retain every other original oracle test and all retained-policy risk/cost tests. Each replacement uses the same one-sided delta=0.0125/6240. The total family error budget remains 0.05; old prefix test decisions for these 96 rows are superseded, not combined with the new decisions.",
+  "numerics": "Use max(prefix nameplate bound, residual-penalized Lagrangian lower bound of the window/storage LP). LP lower values include floating-dot-product allowances and a 1e-6 kWh reserve subtraction; exclusion uses a further 1e-8 kWh separation.",
+  "validation": "Known-answer examples, no-EV reference, window containment on actual successful traces, dominance over the previous prefix bound, primal/dual residuals, and no conflict with existing risk-qualified policies.",
+  "scope": "Necessary condition only. Future offer windows and consent are granted to the bound, never to the controller. No new LP, duality, storage-flow principle or universally optimal dispatch algorithm is claimed."
+}

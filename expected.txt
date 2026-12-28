@@ -1,0 +1,9 @@
+rule 1 mean calls, kWh 2.0209 4.6957
+rule 8 mean calls, kWh 1.1384 5.9275
+rule 11 mean calls, kWh 0.5729 5.596
+Deadline vs immediate: 71.65% fewer requests, +0.90 kWh
+limit 1 positive margins 276 median % 23.24 continuous wins 276 parked-only wins 81
+limit 0.2 positive margins 276 median % 10.1 continuous wins 276 parked-only wins 73
+limit 0.1 positive margins 205 median % 1.4 continuous wins 177 parked-only wins 124
+limit 0.05 positive margins 65 median % -1.92 continuous wins 54 parked-only wins 63
+PASS

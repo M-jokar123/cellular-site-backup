@@ -1,0 +1,102 @@
+{
+  "question": "When can EV substitution become economically useful if rare long outages are admitted, without artificially restricting stationary capacity?",
+  "duration_ambiguity_class": "M(q,G)=(1-q) M0 + q M_G; 0<=q<=q_bar; G supported on [12,24] h; onset, load and latent EV-world law fixed; realized restoration hidden",
+  "endpoint_reduction": "Use the 24-hour endpoint under the monotonicity conditions in Proposition 4. Costs accrue through restoration.",
+  "tail_probability_bounds": [
+    0,
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "duration_checks_h": [
+    16,
+    18,
+    24
+  ],
+  "annual_outage_counts": [
+    6,
+    12,
+    24,
+    48,
+    96
+  ],
+  "capacity_grid_kwh": [
+    0.5,
+    1,
+    1.5,
+    2,
+    2.5,
+    3,
+    3.5,
+    4,
+    4.5,
+    5,
+    5.5,
+    6,
+    7,
+    8,
+    10,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+    56,
+    64
+  ],
+  "N_grid": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "contexts": [
+    "residential",
+    "workplace",
+    "commercial",
+    "mixed"
+  ],
+  "policies": {
+    "Stationary": [
+      0
+    ],
+    "Local": [
+      0,
+      22
+    ],
+    "On-call": [
+      1,
+      11,
+      12,
+      16
+    ],
+    "Hybrid": [
+      0,
+      1,
+      11,
+      12,
+      16,
+      20,
+      21,
+      22
+    ]
+  },
+  "training_worlds": 2048,
+  "qualification_worlds": 20000,
+  "training_seed": 420261213,
+  "qualification_seed": 420261214,
+  "tail_marker_seed": 420261215,
+  "shortlist": "Training-only safest and cheapest nominal episode cost with training risk<=0.0425; at most two policies per design",
+  "confidence_delta": 0.05,
+  "confidence_scope": "One separate simultaneous 95% family covering all declared tail-planning designs and contexts; coefficient reweighting covers all nonnegative annual outage frequencies without new tests",
+  "cost_screening": "Skip only designs whose fixed cost exceeds the largest qualified stationary cost upper bound over declared frequency range; all necessary bounds are still computed",
+  "hardware_fairness": "Stationary capacity expanded to 64 kWh, sufficient for 24 h even at maximum observed protected load; no cap-induced EV advantage",
+  "calibration": "Tail mass, 24h ceiling and annual frequency are declared planning scenarios, not local fitted estimates",
+  "price_scope": "Original nominal service contract; no energy-only fee removal in this experiment",
+  "refill_scope": "Independent outage episodes with initial stationary and EV reserves restored; frequency scaling is not chronological no-refill operation",
+  "cost_scope": "Resources through grid restoration; no new calls after first failure; pending offers and natural access continue; unserved energy/time measured without price.",
+  "necessary_bound": "Offer-window releases including travel/setup/initial transfer; single-port fluid envelope; deadlines and storage losses/headroom relaxed."
+}

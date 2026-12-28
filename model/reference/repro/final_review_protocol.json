@@ -1,0 +1,45 @@
+{
+  "exact_reference": {
+    "load_kw": 1.8,
+    "durations_h": [
+      0.5,
+      1,
+      1.5,
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "duration_probabilities": [
+      0.35,
+      0.25,
+      0.15,
+      0.1,
+      0.06,
+      0.04,
+      0.03,
+      0.02
+    ],
+    "willingness": 0.5,
+    "n_ev": 2,
+    "pledges_bus_kwh": [
+      8,
+      8
+    ],
+    "reply_h": 0.25,
+    "radius_km": 0,
+    "capacities_kwh": [
+      4,
+      4.5,
+      5,
+      5.5,
+      6,
+      6.5
+    ],
+    "request_interval_h": 0.25,
+    "never_time_h": 100,
+    "comparison": "Exhaustive deterministic causal two-reply trees and their pre-outage mixture LP versus all 42 existing catalogue policies, with identical finite laws and event-exact physics",
+    "restriction": "On-call only; known constant load, fixed response delay and pledges; no private departures through horizon; fixed source selection; no claim of full-model optimality"
+  }
+}
