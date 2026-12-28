@@ -2,3 +2,4 @@
 *.py text eol=lf
 *.xlsx binary
 *.csv -text
+*.json text eol=lf
